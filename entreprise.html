@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOFIABLE labs — La technologie sur laquelle tu peux compter.</title>
+<meta name="description" content="SOFIABLE labs, créateur de SOFIBA. Né à Niamey, pour le monde. SOFIBA ONE AI, CAHIERS, FLOW, TRUST.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--black:#08080A;--ink:#16161A;--cream:#F8F4ED;--cream2:#EEE8DB;--green:#6DBE2E;--green2:#8FE04A;--green-dark:#3E7A12;--grey:#6E6A61;--line:#E7DFD1;--white:#FFF;--shadow:0 20px 50px rgba(0,0,0,.12);--shadow2:0 8px 30px rgba(0,0,0,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.topbar{background:rgba(8,8,10,.96);backdrop-filter:blur(12px);color:#fff;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;border-bottom:1px solid #1F1F1F}
+.brand{font-size:27px;font-weight:900;letter-spacing:-1.8px;line-height:1}
+.brand i{color:var(--green);font-style:normal}
+.brand small{display:block;font-size:8px;letter-spacing:3px;font-weight:700;color:#8A8A8A;margin-top:1px}
+.top-actions{display:flex;gap:8px}
+.lang-btn{background:#1A1A1A;color:#fff;border:1px solid #2A2A2A;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:600}
+.home-btn{background:var(--green);color:#08080A;padding:9px 18px;border-radius:999px;font-size:12px;font-weight:800}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:radial-gradient(120% 140% at 15% 0%, #2A2A2A 0%, #08080A 55%, #0A1A00 100%);color:#fff;border-radius:32px;padding:32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:240px;height:240px;background:radial-gradient(circle, rgba(109,190,46,.35) 0%, transparent 70%);border-radius:50%}
+.hero small{font-size:10px;letter-spacing:2.2px;font-weight:800;color:var(--green2);position:relative;z-index:1}
+.hero h1{font-size:38px;line-height:1.02;letter-spacing:-1.6px;margin:14px 0 12px;font-weight:900;position:relative;z-index:1}
+.hero h1 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--green2)}
+.hero p{font-size:15.5px;color:#C8C8C8;line-height:1.7;max-width:640px;position:relative;z-index:1}
+.hero-cta{display:flex;gap:10px;margin-top:20px;position:relative;z-index:1;flex-wrap:wrap}
+.hero-cta a{padding:13px 22px;border-radius:999px;font-weight:800;font-size:13px}
+.hero-cta a.primary{background:var(--green);color:#08080A}
+.hero-cta a.secondary{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.section-label{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--grey);margin:26px 0 10px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow2);margin-bottom:12px}
+.card h2{font-size:19px;letter-spacing:-.5px;line-height:1.2}
+.card h2 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--green-dark)}
+.card p{font-size:14px;color:#4A463E;line-height:1.7;margin-top:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.grid3 div{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:15px}
+.grid3 b{font-size:13px;display:block}
+.grid3 span{font-size:12px;color:var(--grey);line-height:1.5;display:block;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.grid2 a{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:16px;display:block;transition:.2s}
+.grid2 a:hover{background:var(--black);color:#fff}
+.grid2 a:hover span{color:#BBB}
+.grid2 b{font-size:14px}
+.grid2 span{font-size:12px;color:var(--grey);line-height:1.5;display:block;margin-top:4px}
+.list{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.list div{display:flex;gap:11px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:13px}
+.list b{font-size:13px}
+.list p{font-size:12.5px;color:var(--grey);line-height:1.5;margin-top:2px}
+.num{width:28px;height:28px;min-width:28px;background:var(--black);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.timeline{margin-top:14px;border-left:2px solid var(--line);padding-left:18px;display:flex;flex-direction:column;gap:16px}
+.timeline div{position:relative}
+.timeline div::before{content:"";position:absolute;left:-24px;top:4px;width:10px;height:10px;background:var(--green);border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--green)}
+.timeline b{font-size:14px}
+.timeline span{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--green-dark);display:block;margin-bottom:2px}
+.timeline p{font-size:13px;color:var(--grey);line-height:1.6;margin-top:3px}
+.cta-final{background:var(--black);color:#fff;border-radius:28px;padding:26px;text-align:center;margin-top:16px}
+.cta-final h2{font-size:24px;letter-spacing:-.8px;line-height:1.1}
+.cta-final h2 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--green2)}
+.cta-final p{font-size:14px;color:#B9B9B9;line-height:1.6;margin-top:10px;max-width:560px;margin-left:auto;margin-right:auto}
+.cta-final a{display:inline-block;background:var(--green);color:#08080A;padding:14px 26px;border-radius:999px;font-weight:800;font-size:14px;margin-top:16px}
+.footer{text-align:center;padding:22px 10px;font-size:12px;color:#A39B8A;line-height:1.7}
+@media(max-width:620px){.hero h1{font-size:30px}.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="index.html" class="brand">SOFI<i>BA</i><small>SOFIABLE LABS</small></a>
+  <div class="top-actions"><button class="lang-btn">FR • Langue</button><a href="index.html" class="home-btn">SOFIBA →</a></div>
+</header>
+<div class="wrap">
+  <div class="hero">
+    <small>SOFIABLE LABS — CRÉATEUR DE SOFIBA.</small>
+    <h1>La technologie sur laquelle<br><em>tu peux compter.</em></h1>
+    <p>SOFIABLE labs est une entreprise technologique internationale, née à Niamey, pour le monde. Nous créons SOFIBA : une plateforme unique, propulsée par une seule intelligence artificielle, pour aider chaque personne à apprendre, travailler, entreprendre et créer — sans frontières.</p>
+    <div class="hero-cta"><a href="index.html" class="primary">Découvrir SOFIBA →</a><a href="one-ai.html" class="secondary">Essayer SOFIBA ONE AI</a></div>
+  </div>
+
+  <div class="section-label">NOTRE VISION</div>
+  <div class="card">
+    <h2>Des possibilités, <em>sans frontières.</em></h2>
+    <p>Dans beaucoup de pays, les gens ont du talent, des idées, de la volonté. Mais ils n'ont pas toujours accès aux bons outils, aux bonnes explications, au bon accompagnement.</p>
+    <p><b>Notre vision :</b> que chaque personne, où qu'elle soit — à Niamey, à Dakar, à Paris, à Abidjan, à Kinshasa, à Lagos, à Dubaï, à New York — puisse expliquer ce qu'elle veut faire, en langage naturel, et être accompagnée jusqu'à la résolution.</p>
+    <p>Pas une app pour les experts. Une plateforme pour tout le monde.</p>
+  </div>
+
+  <div class="section-label">NOTRE SYSTÈME — SOFIBA</div>
+  <div class="card">
+    <h2>Un seul système. <em>Trois piliers. Une confiance.</em></h2>
+    <div class="grid3">
+      <div><b>SOFIBA ONE AI</b><span>Le cerveau central. Une seule intelligence pour les 10 secteurs. Méthode SOLVE.</span></div>
+      <div><b>CAHIERS</b><span>Ta mémoire organisée. Ce que tu apprends reste avec toi, sous ton contrôle.</span></div>
+      <div><b>FLOW</b><span>Ton suivi étape par étape. Ton plan avance, tu ne te perds plus.</span></div>
+    </div>
+    <p style="background:#EFF7DF;border:1px solid #D8EAB8;border-radius:16px;padding:14px;"><b>TRUST — La confiance :</b> SOFIBA protège tes informations, explique ses limites, reconnaît quand elle ne sait pas, ne t'invente pas de sources, et t'oriente vers un professionnel quand c'est nécessaire. L'humain reste le décideur.</p>
+  </div>
+
+  <div class="section-label">LES 4 UNIVERS — LES 10 SECTEURS</div>
+  <div class="card">
+    <h2>Tout le monde, <em>dans une seule plateforme.</em></h2>
+    <div class="grid2">
+      <a href="one-ai.html?secteur=education"><b>01 — SAVOIR</b><span>Éducation • Information &amp; Culture. Apprendre, comprendre, découvrir.</span></a>
+      <a href="one-ai.html?secteur=quotidien"><b>02 — QUOTIDIEN</b><span>Santé &amp; Bien-être • Vie Quotidienne • Commerce &amp; Entreprise.</span></a>
+      <a href="one-ai.html?secteur=finance"><b>03 — CARRÉMENT</b><span>Finance • Emploi &amp; Carrière • Juridique. Ton avenir, sérieusement.</span></a>
+      <a href="one-ai.html?secteur=creativite"><b>04 — IMAGINAIRE</b><span>Créativité &amp; Divertissement • Technologie &amp; IA. Imaginer, créer, innover.</span></a>
+    </div>
+  </div>
+
+  <div class="section-label">LA MÉTHODE SOLVE</div>
+  <div class="card">
+    <h2>On ne te donne pas juste une réponse. <em>On t'accompagne.</em></h2>
+    <div class="list">
+      <div><div class="num">S</div><div><b>ÉCOUTER</b><p>Comprendre ton besoin réel, ton objectif, ton contexte.</p></div></div>
+      <div><div class="num">O</div><div><b>QUESTIONS</b><p>Poser jusqu'à 3 questions claires, jamais plus, pour bien t'aider.</p></div></div>
+      <div><div class="num">L</div><div><b>PLAN</b><p>Proposer un plan simple, en étapes logiques.</p></div></div>
+      <div><div class="num">V</div><div><b>SUIVRE</b><p>T'accompagner avec FLOW, jusqu'à la résolution. Ensuite, conserver dans CAHIERS si tu veux.</p></div></div>
+    </div>
+  </div>
+
+  <div class="section-label">NOTRE HISTOIRE</div>
+  <div class="card">
+    <h2>Né à Niamey, <em>pour le monde.</em></h2>
+    <div class="timeline">
+      <div><span>PHASE 01 — AUJOURD'HUI</span><b>MVP SOFIBA</b><p>Accueil, SOFIBA ONE AI, CAHIERS, FLOW, SOFIABLE labs. 4 univers, 10 secteurs, 1 intelligence. Langues Phase 1 : Français, Anglais, Espagnol, Arabe, Portugais.</p></div>
+      <div><span>PHASE 02 — BIENTÔT</span><b>SOFIBA Connect + Communauté</b><p>Mettre en relation, partager des Cahiers, apprendre ensemble, dans le respect et la confiance.</p></div>
+      <div><span>PHASE 03 — DEMAIN</span><b>SOFIBA Pro + International</b><p>Hausa, Zarma, Swahili, Mandarin, Hindi, et plus. Espaces de travail adaptés à chaque métier. SOFIBA devient un système mondial.</p></div>
+    </div>
+  </div>
+
+  <div class="cta-final">
+    <h2>Prêt à essayer <em>SOFIBA ?</em></h2>
+    <p>Explique ce que tu veux faire, en langage naturel. SOFIBA ONE AI t'accompagne, sans limite, jusqu'à la résolution.</p>
+    <a href="one-ai.html">Commencer avec SOFIBA ONE AI →</a>
+  </div>
+
+  <div class="footer">
+    SOFIBA • Par SOFIABLE labs • Né à Niamey, pour le monde.<br>
+    SOFIBA ONE AI • CAHIERS • FLOW • TRUST • Méthode SOLVE<br>
+    <a href="index.html" style="color:#08080A;font-weight:800;">Retour à l'accueil →</a>
+  </div>
+</div>
+</body>
+</html>
