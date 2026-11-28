@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOFIBA ONE AI — Une seule intelligence artificielle pour tout faire.</title>
+<meta name="description" content="SOFIBA ONE AI par SOFIABLE labs. Une seule intelligence artificielle pour tout faire. Méthode SOLVE.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#08080A;
+  --ink:#16161A;
+  --cream:#F8F4ED;
+  --cream2:#EEE8DB;
+  --green:#6DBE2E;
+  --green2:#8FE04A;
+  --green-dark:#3E7A12;
+  --grey:#6E6A61;
+  --grey2:#A39D90;
+  --line:#E7DFD1;
+  --white:#FFFFFF;
+  --shadow:0 20px 50px rgba(0,0,0,.12);
+  --shadow2:0 8px 30px rgba(0,0,0,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+/* HEADER */
+.topbar{background:rgba(8,8,10,.96);backdrop-filter:blur(12px);color:#fff;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;border-bottom:1px solid #1F1F1F}
+.brand{font-size:27px;font-weight:900;letter-spacing:-1.8px;line-height:1}
+.brand i{color:var(--green);font-style:normal}
+.brand small{display:block;font-size:8px;letter-spacing:3px;font-weight:700;color:#8A8A8A;margin-top:1px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.lang-btn{background:#1A1A1A;color:#fff;border:1px solid #2A2A2A;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.lang-btn:hover{background:#2A2A2A}
+.home-btn{background:var(--green);color:#08080A;padding:9px 18px;border-radius:999px;font-size:12px;font-weight:800;transition:.2s}
+.home-btn:hover{background:var(--green2);transform:translateY(-1px)}
+
+/* LAYOUT */
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:radial-gradient(120% 140% at 15% 0%, #2A2A2A 0%, #08080A 55%, #0A1A00 100%);color:#fff;border-radius:32px;padding:28px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;background:radial-gradient(circle, rgba(109,190,46,.35) 0%, transparent 70%);border-radius:50%;pointer-events:none}
+.hero small{font-size:10px;letter-spacing:2.2px;font-weight:800;color:var(--green2);position:relative;z-index:1}
+.hero h1{font-size:34px;line-height:1.02;letter-spacing:-1.4px;margin:12px 0 10px;font-weight:900;position:relative;z-index:1;max-width:640px}
+.hero h1 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--green2);letter-spacing:-.5px}
+.hero p{font-size:15px;color:#C8C8C8;line-height:1.7;max-width:640px;position:relative;z-index:1}
+.solve{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:9px;margin-top:20px;position:relative;z-index:1}
+.solve div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);border-radius:18px;padding:13px;transition:.2s}
+.solve div:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.solve b{display:block;font-size:11px;letter-spacing:1.2px;color:var(--green2)}
+.solve span{font-size:11.5px;color:#E6E6E6;line-height:1.5;display:block;margin-top:4px}
+
+/* SECTEUR */
+.secteur-box{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow2)}
+.secteur-box b{font-size:14px;letter-spacing:-.2px}
+.secteur-box p{font-size:12.5px;color:var(--grey);line-height:1.5;margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--cream);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.chip:hover{border-color:#08080A;transform:translateY(-1px)}
+.chip.active{background:var(--black);color:#fff;border-color:var(--black);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+
+/* CHAT */
+.chat{background:var(--white);border:1px solid var(--line);border-radius:28px;margin-top:16px;overflow:hidden;box-shadow:var(--shadow2)}
+.chat-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#FCFBF8}
+.chat-head b{font-size:14px;letter-spacing:-.2px}
+.chat-head span{font-size:11px;color:var(--grey)}
+.dot{width:9px;height:9px;background:var(--green);border-radius:50%;display:inline-block;margin-right:7px;box-shadow:0 0 0 4px #E6F6D2;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 3px #E6F6D2}50%{box-shadow:0 0 0 6px #F0F9E0}100%{box-shadow:0 0 0 3px #E6F6D2}}
+.messages{padding:20px;display:flex;flex-direction:column;gap:13px;min-height:300px}
+.msg{max-width:88%;padding:14px 16px;border-radius:20px;font-size:14.5px;line-height:1.65;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg.ai{background:var(--cream);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:7px}
+.msg.user{background:var(--black);color:#fff;align-self:flex-end;border-bottom-right-radius:7px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.msg small{display:block;font-size:11px;color:#9A9488;margin-top:8px;line-height:1.5}
+.msg.user small{color:#B9B9B9}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 14px}
+.quick button{background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.quick button:hover{background:var(--black);color:#fff;border-color:var(--black)}
+.input-area{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);background:#FCFBF8;align-items:center}
+.input-area input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:14px 18px;font-size:14px;outline:none;background:#fff;transition:.2s}
+.input-area input:focus{border-color:var(--black);box-shadow:0 0 0 3px #EAF6DC}
+.input-area button{background:var(--black);color:#fff;border:none;padding:14px 22px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;transition:.2s;white-space:nowrap}
+.input-area button:hover{background:var(--green-dark);transform:translateY(-1px)}
+
+/* ACTIONS */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.action{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:18px;transition:.2s;display:block}
+.action:hover{transform:translateY(-2px);box-shadow:var(--shadow2);border-color:#D8D0BE}
+.action span{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;background:var(--cream);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.action b{font-size:15px;display:block;margin-top:11px;letter-spacing:-.2px}
+.action p{font-size:12.5px;color:var(--grey);line-height:1.6;margin-top:5px}
+.trust{background:linear-gradient(180deg,#EFF7DF, #E7F2D0);border:1px solid #D8EAB8;border-radius:22px;padding:18px;margin-top:16px;font-size:12.5px;line-height:1.7;color:#35411F}
+.trust b{letter-spacing:.6px;font-size:12px}
+@media(max-width:620px){
+  .hero{padding:22px 20px}
+  .hero h1{font-size:28px}
+  .solve{grid-template-columns:1fr 1fr}
+  .actions{grid-template-columns:1fr}
+  .input-area{flex-direction:column;align-items:stretch}
+  .input-area button{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="index.html" class="brand">SOFI<i>BA</i><small>SOFIABLE LABS</small></a>
+  <div class="top-actions">
+    <button class="lang-btn">FR • Langue</button>
+    <a href="index.html" class="home-btn">Accueil</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <small>SOFIBA ONE AI — UNE SEULE INTELLIGENCE POUR TOUT FAIRE.</small>
+    <h1>Salut, moi c'est SOFIBA ONE AI, <em>ton intelligence artificielle.</em></h1>
+    <p>Tu n'as pas besoin de choisir un secteur. Explique ce que tu veux faire, en langage naturel. Je t'écoute, je te pose des questions si nécessaire, je te propose un plan, et je te suis jusqu'à la résolution.</p>
+    <div class="solve">
+      <div><b>S — ÉCOUTER</b><span>Je comprends ton besoin réel, ton objectif, ton contexte.</span></div>
+      <div><b>O — QUESTIONS</b><span>Je pose jusqu'à 3 questions claires, jamais plus.</span></div>
+      <div><b>L — PLAN</b><span>Je propose un plan simple, en étapes logiques.</span></div>
+      <div><b>V — SUIVRE</b><span>Je t'accompagne jusqu'à la résolution, avec FLOW.</span></div>
+    </div>
+  </div>
+
+  <div class="secteur-box">
+    <div style="flex:1;min-width:190px;"><b>Dans quel univers es-tu aujourd'hui ?</b><p>Optionnel. Si tu ne choisis rien, je détecterai ton secteur à partir de ta demande.</p></div>
+    <div class="chips">
+      <button class="chip" onclick="setSecteur('Éducation',this)">Éducation</button>
+      <button class="chip" onclick="setSecteur('Commerce & Entreprise',this)">Commerce</button>
+      <button class="chip" onclick="setSecteur('Emploi & Carrière',this)">Emploi</button>
+      <button class="chip" onclick="setSecteur('Vie Quotidienne',this)">Quotidien</button>
+      <button class="chip" onclick="setSecteur('Finance',this)">Finance</button>
+    </div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-head"><div><span class="dot"></span><b>SOFIBA ONE AI</b> <span>• En ligne • Méthode SOLVE</span></div><span id="secteurLabel">Secteur : Auto-détection</span></div>
+    <div class="messages" id="messages">
+      <div class="msg ai">Bonjour. Je suis SOFIBA ONE AI.<br><br>Dis-moi ce que tu veux faire. Par exemple : « Aide-moi à comprendre mon cours de maths », « Aide-moi à organiser mon stock », « Aide-moi à faire mon CV ».<br><small>Méthode SOLVE — Je t'accompagne jusqu'à la résolution.</small></div>
+    </div>
+    <div class="quick">
+      <button onclick="quick('Aide-moi à comprendre mon cours')">Comprendre un cours</button>
+      <button onclick="quick('Aide-moi à organiser mon stock et ma boutique')">Organiser ma boutique</button>
+      <button onclick="quick('Aide-moi à faire mon CV')">Faire mon CV</button>
+      <button onclick="quick('Aide-moi avec une démarche administrative')">Démarche administrative</button>
+    </div>
+    <div class="input-area">
+      <input id="input" placeholder="Écris ce que tu veux faire, en langage naturel..." onkeydown="if(event.key==='Enter') send()">
+      <button onclick="send()">Envoyer →</button>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a href="cahiers.html" class="action"><span>CAHIERS</span><b>Conserver ton travail</b><p>À la fin, je te propose : « Veux-tu conserver cette conversation dans un Cahier ? » Ta mémoire organisée, sous ton contrôle.</p></a>
+    <a href="flow.html" class="action"><span>FLOW</span><b>Suivre ton plan</b><p>Ton plan devient des étapes suivables. Tu vois ce qui est fait, en cours, et ce qui reste à faire.</p></a>
+  </div>
+
+  <div class="trust"><b>TRUST — MES LIMITES, EN TOUTE TRANSPARENCE :</b> Je ne pose jamais de diagnostic médical. Je ne touche jamais à ton argent. Je ne suis pas un avocat, ni un médecin. Si ta situation l'exige, je t'oriente vers un professionnel. Je ne t'invente jamais de sources. Si je ne sais pas, je te le dis.</div>
+</div>
+
+<script>
+let secteur = "Auto-détection";
+function setSecteur(s, el){
+  secteur = s;
+  document.getElementById('secteurLabel').innerText = "Secteur : " + s;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  addMsg("ai", "Parfait. Je me mets en mode <b>" + s + "</b>. Explique-moi ce que tu veux accomplir dans ce secteur, et je t'accompagne avec la méthode SOLVE.");
+}
+function quick(t){ document.getElementById('input').value = t; send(); }
+function addMsg(type, html){
+  const d = document.createElement('div');
+  d.className = "msg " + type;
+  d.innerHTML = html;
+  document.getElementById('messages').appendChild(d);
+  d.scrollIntoView({behavior:'smooth'});
+}
+function send(){
+  const inp = document.getElementById('input');
+  const text = inp.value.trim();
+  if(!text) return;
+  addMsg("user", text);
+  inp.value = "";
+  setTimeout(()=>{
+    let reponse = "";
+    const low = text.toLowerCase();
+    if(low.includes("math") || low.includes("cours") || low.includes("école") || low.includes("examen")){
+      reponse = "<b>S — J'ai écouté :</b> Tu veux comprendre ton cours.<br><br><b>O — Mes questions :</b><br>1. C'est pour quel niveau ?<br>2. C'est quel chapitre ?<br>3. Tu as un exemple de ton cours à m'envoyer ?<br><br><b>L — Plan proposé :</b><br>Étape 1 : On revoit la notion ensemble.<br>Étape 2 : On fait 3 exercices.<br>Étape 3 : On garde une synthèse dans tes CAHIERS.<br><br>Dis-moi ton niveau et ton chapitre, on commence.";
+    } else if(low.includes("stock") || low.includes("boutique") || low.includes("commerce") || low.includes("vente")){
+      reponse = "<b>S — J'ai écouté :</b> Tu veux organiser ta boutique et ton stock.<br><br><b>O — Mes questions :</b><br>1. Tu vends quoi ?<br>2. Tu notes tes ventes où aujourd'hui ?<br>3. Tu veux suivre quoi en priorité : stock, ventes, clients ?<br><br><b>L — Plan proposé :</b><br>Étape 1 : Lister tes produits.<br>Étape 2 : Méthode simple de suivi.<br>Étape 3 : Tableau de suivi dans FLOW.<br><br>Dis-moi ce que tu vends, on construit ton système.";
+    } else if(low.includes("cv") || low.includes("emploi") || low.includes("travail") || low.includes("lettre")){
+      reponse = "<b>S — J'ai écouté :</b> Tu veux préparer ta candidature.<br><br><b>O — Mes questions :</b><br>1. Pour quel type de poste ?<br>2. Tu as déjà un CV ? Tu peux le coller ici.<br>3. C'est pour quelle ville / entreprise ?<br><br><b>L — Plan proposé :</b><br>Étape 1 : Analyser ton CV.<br>Étape 2 : Corriger et améliorer.<br>Étape 3 : Préparer ta lettre et ton entretien.<br><br>Envoie-moi ton CV ou dis-moi le poste visé.";
+    } else if(low.includes("sant") || low.includes("malade") || low.includes("douleur") || low.includes("mal")){
+      reponse = "Je vais t'aider avec des informations générales, mais attention : <b>je ne pose jamais de diagnostic et je ne remplace pas un médecin.</b><br><br><b>S — J'ai écouté :</b> Tu as une question de santé.<br><br><b>L — Ce que je peux faire :</b> T'expliquer des informations générales, t'aider à préparer ta consultation, te dire quelles questions poser au professionnel.<br><br>Si c'est urgent ou grave, va voir un médecin ou un centre de santé immédiatement. Dis-moi ce que tu veux comprendre, je t'explique en langage simple.";
+    } else if(low.includes("argent") || low.includes("budget") || low.includes("finance") || low.includes("épargne")){
+      reponse = "<b>S — J'ai écouté :</b> Tu veux organiser tes finances.<br><br><b>Important TRUST :</b> Je ne touche jamais à ton argent. Je ne fais aucun transfert, aucun paiement. J'aide à organiser et analyser, tu restes le décideur.<br><br><b>O — Mes questions :</b><br>1. C'est pour ton budget personnel ou ton activité ?<br>2. Tu veux suivre tes dépenses ou préparer un projet ?<br>3. Tu as déjà un budget ?<br><br>Dis-moi, on construit ton plan ensemble.";
+    } else {
+      reponse = "<b>S — J'ai écouté :</b> Tu veux : « " + text + " ».<br><br><b>O — Pour bien t'aider, dis-moi :</b><br>1. C'est pour quoi exactement ?<br>2. C'est pour qui ? Pour toi, ton école, ton entreprise ?<br>3. Tu veux quel résultat à la fin ?<br><br><b>L — Ensuite, je te propose un plan simple</b> en étapes, et je te suis avec FLOW jusqu'à la résolution. Ensuite on conserve la synthèse dans tes CAHIERS si tu veux.";
+    }
+    addMsg("ai", reponse + "<br><small>Secteur : " + secteur + " • Méthode SOLVE • TRUST : Je ne t'invente pas de sources.</small>");
+  }, 500);
+}
+const params = new URLSearchParams(window.location.search);
+const sParam = params.get('secteur');
+if(sParam){
+  const map = {education:'Éducation', culture:'Information & Culture', sante:'Santé & Bien-être', quotidien:'Vie Quotidienne', commerce:'Commerce & Entreprise', finance:'Finance', emploi:'Emploi & Carrière', juridique:'Juridique', creativite:'Créativité & Divertissement', tech:'Technologie & IA'};
+  if(map[sParam]){
+    secteur = map[sParam];
+    document.getElementById('secteurLabel').innerText = "Secteur : " + secteur;
+  }
+}
+</script>
+</body>
+</html>
